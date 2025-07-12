@@ -1,5 +1,3 @@
-# Tested Mods List
-
 This is a list of tested mods that are confirmed to be compatible/incompatible with Spool.
 This list will be updated as often as possible.
 
