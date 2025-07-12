@@ -13,6 +13,27 @@ This option enables the debug information inside the F3 menu, including time sta
 
 This option changes the way Spool logs some information. In general, this setting will not impact performance. If the logs are being spammed with this enabled, then it can be disabled to allow for rate limiting of Spool's warning messages.
 
+## Distance Threading
+### `I:"Chunk distance limit"`
+- Default: 0
+- Range: 1 ~ 2147483647
+- Performance impact: High
+- Compatibility impact: Low
+
+This option changes how the distance manager allocates executors to different players. Players will have to be `2 * valueOfThisOption + 1` chunks away from each-other for them to be assigned the same executor (synchronized). This can be increased if this option is causing issues with synchronization or concurrent access. If this value is not set (set to 0), it will be the same as the view distance (on servers; render distance on singleplayer; render distance of host on LAN). If this option is lower than the view distance, the game will crash.
+### `B:"Resolve conflicts?"`
+- Default: true
+- Performance impact: Low
+- Compatibility impact: Low
+
+This option determines if the distance thread manager should resolve internal conflicts, or if it should crash the game. Sometimes crashing the game is desired, as conflicts can cause data loss of potential issues with tick order/ticking. Spool *should* be able to handle conflicts on its own with this option enabled, however conflicts *can* be severe enough to the point where Spool *will* give up and crash, even when this option enabled. This only attempts to prevent crashes with distance threading; it does not protect any other mode of threading.
+### `B:"Parallelize streams?"`
+- Default: false
+- Performance impact: Moderate
+- Compatibility impact: Low
+
+This option is used to determine if streams should be parallelized, primarily when calculating the chunk flood-fill algorithm that Spool uses for force-loaded chunks. This option has the potential to introduce massive overhead to smaller servers, so it should only be enabled with very large servers (very large amounts of force-loaded chunks).
+
 ## General
 ### `I:"# Block threads"`
 - Default: 4
