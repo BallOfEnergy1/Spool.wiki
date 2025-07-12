@@ -1,4 +1,3 @@
-# Spool's Implementation
 This page goes over how each part of spool is implemented, mostly for compatibility's sake (though it's also quite interesting!)
 
 ## Threading Options
