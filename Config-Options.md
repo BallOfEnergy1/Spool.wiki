@@ -16,7 +16,7 @@ This option changes the way Spool logs some information. In general, this settin
 ## Distance Threading
 ### `I:"Chunk distance limit"`
 - Default: 0
-- Range: 1 ~ 2147483647
+- Range: 0 ~ 2147483647
 - Performance impact: High
 - Compatibility impact: Low
 
