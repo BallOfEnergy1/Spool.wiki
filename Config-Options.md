@@ -1,4 +1,3 @@
-# Spool Config Options
 ## Debug
 ### `B:"Enable debug mode (F3 menu)?"`
 - Default: false
