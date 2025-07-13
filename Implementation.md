@@ -65,9 +65,17 @@ During the tick, all updates for chunks, entities, and blocks will be run on the
 ## Thread Managers
 ### `ThreadManager`
 This is the standard thread manager for Spool. Nothing uses this as of now. It can have a set number of threads, and allows for submitting tasks to a pool for them to be executed sometime in the future.
+
 ### `ForkThreadManager`
 This thread manager allows tasks to spawn new tasks inside themselves. It is used in spool for the experimental threading pools, as it is much more performant than the `ThreadManager`. It can also have a set number of threads on initialization, and also allows for submitting tasks to a pool for them to be executed.
+
 ### `KeyedPoolThreadManager`
 This is a more complex type of thread manager, allowing certain values to be bound to a thread in the manager's pool. This manager is used for both the dimension threading system (key being the dimension being executed), and the distance-based threading system (key being Spool's hashcode for the player). This is generally more performant than a standard pool, as tasks can be assigned directly to a thread, instead of the pool adding to a task queue, meaning threads don't have to wait on other threads to receive a task. The thread values bound to the keys are also singular threads, allowing tasks submitted to different threads to be asynchronous, while tasks submitted to the same thread will execute in the order of their submission.
+
 ### `TimedOperationThreadManager`
 This manager isn't used anywhere in Spool as of now, however it exists to be used later on in Spool's development process. This manager allows for the execution of tasks *a specific amount of time* into the future. This allows a task to be executed after 1 second for example. It inherits attributes from the base `ThreadManager`.
+
+## Async Profiler
+Spool completely replaces the standard Minecraft profiler with its own for asynchronous profiling *and* multiple thread display on the debug information. This async profiler mostly involves replacing lists with maps of thread IDs to lists, though some implementations were changed, especially the debug command.
+
+Spool uses the config option `B:"Use better task profiling?"` to tell what to do in the case of a task being executed inside a thread. When this is disabled, all tasks will execute as normal, and only the server thread will show in the profiling output. If this is true, a `root` section will be injected into the top of executed tasks. This `root` section allows Spool's async profiler to differentiate the threads from the server thread, and all threads (and their tasks) will be shown in the profiler output. This does lead to performance losses, hence why it is a config option for those who wish to do profiling.
