@@ -1,3 +1,10 @@
+# IMPORTANT:
+This list is not updated for the recent concurrent world updates!
+
+It will be updated soon to reflect the changes in the mod.
+
+# Tested Mods:
+
 This is a list of tested mods that are confirmed to be compatible/incompatible with Spool.
 This list will be updated as often as possible.
 
