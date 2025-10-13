@@ -79,3 +79,8 @@ This manager isn't used anywhere in Spool as of now, however it exists to be use
 Spool completely replaces the standard Minecraft profiler with its own for asynchronous profiling *and* multiple thread display on the debug information. This async profiler mostly involves replacing lists with maps of thread IDs to lists, though some implementations were changed, especially the debug command.
 
 Spool uses the config option `B:"Use better task profiling?"` to tell what to do in the case of a task being executed inside a thread. When this is disabled, all tasks will execute as normal, and only the server thread will show in the profiling output. If this is true, a `root` section will be injected into the top of executed tasks. This `root` section allows Spool's async profiler to differentiate the threads from the server thread, and all threads (and their tasks) will be shown in the profiler output. This does lead to performance losses, hence why it is a config option for those who wish to do profiling.
+
+## Concurrent World
+Spool replaces several core classes found in Minecraft in order to allow for concurrent world access. *Every* aspect of the world is thread-safe, from block setting/getting to entity storage. The `Chunk`, `ExtendedBlockStorage`, `NibbleArray`, and various generators/world providers are replaced in order to accomplish this.
+### Concurrent Chunk System
+Alongside concurrent world, Spool changes the internal `ChunkProviderServer` (main "manager" class for chunk management and loading on servers) to use a `Future` based system instead of the normal `Chunk` storage. This increases overhead slightly, however it also allows for chunks to be generated concurrently and reduces bugs caused by concurrent world.
