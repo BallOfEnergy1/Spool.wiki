@@ -6,8 +6,6 @@ This list will be updated as often as possible (up-to-date as of Spool `v0.2.7-a
 Mods not listed here have not been tested and have a chance to cause world-breaking bugs.
 
 ## Incompatible
-### Archaic Fix
-Archaic Fix has a builtin log trigger for whenever a thread attempts to access the world, something that Spool does *extremely* often (it's the entire point).
 ### NotEnoughIDs (GTNH)
 NotEnoughIDs makes changes to the way chunk data is saved, causing massive data loss when saving the world.
 Use EndlessIDs instead.
@@ -16,6 +14,7 @@ Use EndlessIDs instead.
 
 - Angelica (1.0.0-beta55)
   - There is an odd issue where the client thread completely locks up with one of the chunk render threads, though I cannot pinpoint the issue. Closing and restarting the game is the only solution.
+- ArchaicFix (0.7.7)
 - ChunkAPI (0.6.4)
   - Currently requires [my fork](https://github.com/BallOfEnergy1/ChunkAPI) of ChunkAPI, however it will be merged eventually.
 - CodeChickenLib (1.1.3.140)
