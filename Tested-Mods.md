@@ -15,6 +15,7 @@ Use EndlessIDs instead.
 - Angelica (1.0.0-beta55)
   - There is an odd issue where the client thread completely locks up with one of the chunk render threads, though I cannot pinpoint the issue. Closing and restarting the game is the only solution.
 - ArchaicFix (0.7.7)
+  - ArchaicFix causes odd lighting artifacts on the client when paired with Spool, though they are purely visual. Server-side shouldn't be affected.
 - ChunkAPI (0.6.4)
   - Currently requires [my fork](https://github.com/BallOfEnergy1/ChunkAPI) of ChunkAPI, however it will be merged eventually.
 - CodeChickenLib (1.1.3.140)
