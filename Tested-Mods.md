@@ -16,8 +16,8 @@ Use EndlessIDs instead.
   - There is an odd issue where the client thread completely locks up with one of the chunk render threads, though I cannot pinpoint the issue. Closing and restarting the game is the only solution.
 - ArchaicFix (0.7.7)
   - ArchaicFix causes odd lighting artifacts on the client when paired with Spool, though they are purely visual. Server-side shouldn't be affected.
-- ChunkAPI (0.6.4)
-  - Currently requires [my fork](https://github.com/BallOfEnergy1/ChunkAPI) of ChunkAPI, however it will be merged eventually.
+- ChunkAPI (0.7.0)
+  - ChunkAPI versions >0.7.0 have upstream Spool compatibility.
 - CodeChickenLib (1.1.3.140)
 - EndlessIDs (1.6.12)
 - FalsePatternLib (1.9.0)
