@@ -9,13 +9,13 @@ Mods not listed here have not been tested and have a chance to cause world-break
 ### NotEnoughIDs (GTNH)
 NotEnoughIDs makes changes to the way chunk data is saved, causing massive data loss when saving the world.
 Use EndlessIDs instead.
+### ArchaicFix (0.7.7)
+ArchaicFix is technically compatible with Spool, however as of now, there are many incompatibilities between ArchaicFix code and Spool's internal systems. It *will* run (load worlds and play normally), however the stability is not guaranteed and artifacts will appear (primarily lighting artifacts).
 
 ## Compatible
 
 - Angelica (1.0.0-beta55)
   - There is an odd issue where the client thread completely locks up with one of the chunk render threads, though I cannot pinpoint the issue. Closing and restarting the game is the only solution.
-- ArchaicFix (0.7.7)
-  - ArchaicFix causes odd lighting artifacts on the client when paired with Spool, though they are purely visual. Server-side shouldn't be affected.
 - ChunkAPI (0.7.0)
   - ChunkAPI versions >0.7.0 have upstream Spool compatibility.
 - CodeChickenLib (1.1.3.140)
