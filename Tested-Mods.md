@@ -1,7 +1,7 @@
 # Tested Mods:
 
 This is a list of tested mods that are confirmed to be compatible/incompatible with Spool.
-This list will be updated as often as possible (up-to-date as of Spool `v0.2.8-alpha`)
+This list will be updated as often as possible (up-to-date as of Spool `v0.3.2-alpha`)
 
 Mods not listed here have not been tested and have a chance to cause world-breaking bugs.
 
