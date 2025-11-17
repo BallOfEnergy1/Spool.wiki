@@ -26,7 +26,19 @@ This option enables the debug information inside the F3 menu, including time sta
 - Performance impact: Low
 - Compatibility impact: None
 
-This option changes the way Spool logs some information. In general, this setting will not impact performance. If the logs are being spammed with this enabled, then it can be disabled to allow for rate limiting of Spool's warning messages.
+This option enables the debug information inside the F3 menu, including time statistics and thread manager information. This *does* reduce performance when enabled, so it should be kept disabled when running on a server.
+### `B:"Enable compatibility debug mode (console logging)?"`
+- Default: false
+- Performance impact: Low
+- Compatibility impact: None
+
+This option toggles Spool's compatibility debug logging. This can be useful when tracking down compatibility issues and doesn't harm performance, though it can cause log spam.
+### `B:"Enable full compatibility debug mode (complete file logging)?"`
+- Default: false
+- Performance impact: Low
+- Compatibility impact: None
+
+This option toggles Spool's compatibility full debug logging. This logs all compatibility interactions (Early/late Mixins, ASM, compatibility detection, etc.) into a special file for verbose compatibility debugging. The file writing is handled via an extra thread, so performance is not affected much by this.
 ### `B:"Enable ASM debug mode (console logging)?"`
 - Default: false
 - Performance impact: Low
@@ -131,6 +143,20 @@ This option determines if threads should be allowed to process while the server 
 - Compatibility impact: Low
 
 This option determines if tasks should be dropped whenever a thread manager "times out". A manager "times out" whenever the tasks inside the pool (entity/block/chunk updates) takes longer than the allowed time (determined by `I:"Running single thread timeout (ms)"`). This can be enabled to effectively "force" the server's MSPT to be ~50ms, however it can lead to dropping updates (meaning they never get processed). This should only be enabled if absolutely necessary.
+
+### `B:"Use load-balancing dimension thread manager?"`
+- Default: true
+- Performance impact: Moderate
+- Compatibility impact: Low
+
+This option determines if the load-balancing thread manager implementation should be used for certain pools. Currently, this option affects the dimension threading manager, however it may be expanded in the future. This generally improves performance when enabled, as thread keys with more "relative load" will be prioritized when giving keys threads.
+
+### `I:"Load balanced pool frequency"`
+- Default: 5
+- Performance impact: Moderate
+- Compatibility impact: Low
+
+This option controls how often the load-balancing thread manager refreshes the load map and recalculates the thread mappings. Lower values can increase the pool's reaction time (when load changes); however, it increases the overall overhead of the manager. Higher values can reduce the overhead of the manager, though it may be slower to react to load changes, potentially causing lag spikes.
 
 ### `B:"Enable Spool Watchdog?"`
 - Default: true
