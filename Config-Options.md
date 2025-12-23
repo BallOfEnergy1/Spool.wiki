@@ -107,8 +107,6 @@ This option determines if the distance thread manager should resolve internal co
 - Performance impact: Moderate
 - Compatibility impact: Low
 
-# How aggressively the manager should parallelize streams for forced chunks (good for large servers, may introduce overhead for smaller servers). A value of 0 disables stream parallelization entirely.
-
 This option is used to determine how aggressively streams should be parallelized, primarily when calculating the chunk flood-fill algorithm that Spool uses for force-loaded chunks. A value of 0 disables stream parallelization entirely, a value of 1 enables larger stream parallelization (unlikely to cause much overhead), and a value of 2 enables all stream parallelization. Level 2 parallelization has the potential to introduce massive overhead to smaller servers, so it should only be enabled with very large servers (very large amounts of force-loaded chunks).
 
 ## General
@@ -119,7 +117,6 @@ This option is used to determine how aggressively streams should be parallelized
 - Compatibility impact: High
 
 This option changes the amount of threads that Spool will allocate to the thread manager responsible for processing blocks and chunks when `B:"Enable experimental threading?"` is true.
-
 ### `I:"# Chunk loading threads"`
 - Default: 1
 - Range: 1 ~ 8
@@ -127,7 +124,6 @@ This option changes the amount of threads that Spool will allocate to the thread
 - Compatibility impact: High
 
 This option controls the maximum amount of threads that the threaded chunk loading manager may utilize for loading/generating chunks asynchronously. This option only applies when `B:"Enable threaded chunk loading?"` is true. This option should NOT be changed, as the system is currently heavily work-in-progress.
-
 ### `I:"# Dimension threads"`
 - Default: 4
 - Range: 1 ~ 64
