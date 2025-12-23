@@ -159,7 +159,7 @@ This option changes the amount of threads that Spool will allocate to the thread
 
 This option enables or disables the threading of different dimensions in parallel. It is compatible with both `B:"Enable distance-based threading?"` and `B:"Enable experimental threading?"`. The value of this config option should be set to the maximum amount of loaded dimensions or the number of cores on the processor, whichever is lesser. More information can be found on the implementation wiki page.
 ### `B:"Enable distance-based threading?"`
-- Default: false
+- Default: true
 - Performance impact: High
 - Compatibility impact: Moderate
 
