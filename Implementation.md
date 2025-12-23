@@ -82,5 +82,16 @@ Spool uses the config option `B:"Use better task profiling?"` to tell what to do
 
 ## Concurrent World
 Spool replaces several core classes found in Minecraft in order to allow for concurrent world access. *Every* aspect of the world is thread-safe, from block setting/getting to entity storage. The `Chunk`, `ExtendedBlockStorage`, `NibbleArray`, and various generators/world providers are replaced in order to accomplish this.
+
 ### Concurrent Chunk System
 Alongside concurrent world, Spool changes the internal `ChunkProviderServer` (main "manager" class for chunk management and loading on servers) to use a `Future` based system instead of the normal `Chunk` storage. This increases overhead slightly, however it also allows for chunks to be generated concurrently and reduces bugs caused by concurrent world.
+
+## ASM Checks
+Spool's ASM checks allow for increased compatibility between other mods by scanning other mods and attempting to fix certain things with direct ASM modifications. This system is incredibly modular, and can be disabled on some classed by including a single annotation.
+
+The `@SkipSpoolASMChecks` annotation (at FQCN:`com/gamma/spool/api/annotations/SkipSpoolASMChecks`) allows other mod developers to disallow Spool's ASM checks on their classes. This is included in the `api` package so the entirety of Spool doesn't have to be included in the mod. The annotation accepts several values, all of which are listed in the annotation's source. All checks can be skipped with the `ALL` tag, however one or more checks can be skipped with the other tags listed in the `SpoolASMCheck` enum present in the same annotation class.
+
+## SDB (Spool Database)
+The Spool Database system, or SDB for short, is a system intended to greatly increase the efficiency of logging during the lifecycle of Spool by connecting directly to a SQL database located on disk (and managed by Spool) for logging. Logging data is placed into the SQL database (at `save/spool/debug.sdb`), then it can be retrieved via any SQLite viewer. Spool comes with a tool for interacting with this database *at runtime*.
+
+The server, when `B:"Allow SDB connections?"` is enabled, listens for connections on `localhost:7655`. A connection can be initiated by a Spool SDB client (can be accessed by running the Spool jar with the main class at `com/gamma/spool/db/SpoolDBManager`), allowing for **direct SQL queries** to the SDB system. This is, as expected, very unsafe. This port should be guarded and locked down, as the SDB system does not include any form of password protection or authentication/verification.
